@@ -1,0 +1,15 @@
+# Solo se usa si el proyecto se copia dentro de htdocs (http://localhost/hospedaje/).
+# Bloquea todas las carpetas internas y envía el resto a public/.
+# Con un VirtualHost apuntando a public/ este archivo no interviene.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # La carpeta api/ no se lista: /api/... son rutas de la aplicación y se envían a public/.
+    RewriteRule ^(config|core|controllers|models|views|modules|database|logs|uploads|install|tests|lang|cron|backups|docs)(/|$) - [F,L]
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule ^(bootstrap|routes)\.php$ - [F,L]
+    RewriteRule ^(INSTALACION\.md|README\.md)$ - [F,L]
+    RewriteRule ^$ public/ [L]
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

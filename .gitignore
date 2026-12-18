@@ -1,0 +1,8 @@
+config/.env
+logs/*.log
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+backups/*
+!backups/.gitkeep
+!backups/.htaccess

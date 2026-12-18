@@ -1,0 +1,175 @@
+/* Estilos propios. Bootstrap 5.3 se carga antes desde assets/vendor. */
+:root { --sidebar-w: 260px; --topbar-h: 56px; }
+
+body.app { min-height: 100vh; background: var(--bs-tertiary-bg); }
+.topbar { height: var(--topbar-h); position: sticky; top: 0; z-index: 1030; }
+.app-shell { min-height: calc(100vh - var(--topbar-h)); }
+.app-main { min-width: 0; }
+
+@media (min-width: 992px) {
+    .sidebar {
+        width: var(--sidebar-w); flex: 0 0 var(--sidebar-w);
+        position: sticky; top: var(--topbar-h); height: calc(100vh - var(--topbar-h));
+        overflow-y: auto; background: var(--bs-body-bg);
+    }
+}
+.sidebar .nav-link {
+    color: var(--bs-body-color); border-radius: .375rem; padding: .36rem .75rem;
+    display: flex; align-items: center; gap: .65rem; font-size: .925rem;
+}
+.sidebar .nav-link:hover { background: var(--bs-secondary-bg); }
+.sidebar .nav-link.active { background: var(--bs-primary-bg-subtle); color: var(--bs-primary-text-emphasis); font-weight: 600; }
+.sidebar .nav-link.disabled { color: var(--bs-secondary-color); opacity: .75; }
+.sidebar .nav-link .badge { font-weight: 500; font-size: .68rem; }
+.sidebar .nav-section {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--bs-secondary-color); padding: .7rem .75rem .2rem;
+}
+
+.stat-card .value { font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+.search-box { max-width: 420px; }
+.audit-detail { max-width: 360px; }
+.audit-detail code { white-space: pre-wrap; word-break: break-word; font-size: .78rem; color: var(--bs-secondary-color); }
+
+.auth-body { background: var(--bs-tertiary-bg); }
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.auth-card { width: 100%; max-width: 420px; }
+.auth-logo { font-size: 2.5rem; }
+
+.totp-secret { font-family: var(--bs-font-monospace); font-size: 1.1rem; letter-spacing: .06em; word-break: break-all; }
+.code-input { font-family: var(--bs-font-monospace); letter-spacing: .3em; }
+
+/* Entrega 2: mapa de ocupación, fotos y tarjetas de propiedades */
+.room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .6rem; }
+.room-tile {
+    display: flex; flex-direction: column; gap: .1rem; padding: .6rem .7rem; border-radius: .5rem;
+    background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-left-width: 5px;
+    color: var(--bs-body-color); text-decoration: none; transition: box-shadow .15s;
+}
+.room-tile:hover, .room-tile:focus { box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .1); color: var(--bs-body-color); }
+.room-tile .room-number { font-size: 1.25rem; font-weight: 600; line-height: 1.1; }
+.room-tile .room-type, .room-tile .room-meta { font-size: .75rem; color: var(--bs-secondary-color); }
+.room-tile .room-state { font-size: .72rem; font-weight: 600; margin-top: .15rem; }
+.room-tile.state-disponible { border-left-color: var(--bs-success); }
+.room-tile.state-disponible .room-state { color: var(--bs-success-text-emphasis); }
+.room-tile.state-reservado { border-left-color: var(--bs-info); }
+.room-tile.state-reservado .room-state { color: var(--bs-info-text-emphasis); }
+.room-tile.state-ocupado { border-left-color: var(--bs-primary); background: var(--bs-primary-bg-subtle); }
+.room-tile.state-ocupado .room-state { color: var(--bs-primary-text-emphasis); }
+.room-tile.state-limpieza { border-left-color: var(--bs-warning); }
+.room-tile.state-limpieza .room-state { color: var(--bs-warning-text-emphasis); }
+.room-tile.state-inspeccion { border-left-color: var(--bs-secondary); }
+.room-tile.state-inspeccion .room-state { color: var(--bs-secondary-text-emphasis); }
+.room-tile.state-mantenimiento { border-left-color: var(--bs-danger); }
+.room-tile.state-mantenimiento .room-state { color: var(--bs-danger-text-emphasis); }
+.room-tile.state-fuera_servicio { border-left-color: var(--bs-dark); background: var(--bs-secondary-bg); }
+.room-tile.state-fuera_servicio .room-state { color: var(--bs-emphasis-color); }
+
+.photo-thumb { aspect-ratio: 4 / 3; background: var(--bs-secondary-bg); }
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-delete { position: absolute; top: .35rem; right: .35rem; }
+.property-card .stretched-link::after { z-index: 1; }
+
+/* Entrega 3: huéspedes, cámara y ficha imprimible */
+.search-wide { max-width: 640px; }
+.guest-avatar { width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--bs-secondary-bg); font-size: 2rem; color: var(--bs-secondary-color); flex: 0 0 72px; }
+.guest-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.doc-slot { aspect-ratio: 3 / 2; background: var(--bs-secondary-bg); overflow: hidden; }
+.doc-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.doc-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; color: var(--bs-secondary-color); font-size: .8rem; }
+.doc-empty .bi { font-size: 1.8rem; }
+.camera-area video { width: 100%; max-width: 520px; border-radius: .5rem; background: #000; display: block; }
+.camera-preview { max-width: 320px; max-height: 240px; border-radius: .5rem; border: 1px solid var(--bs-border-color); display: block; }
+.notice-text { white-space: normal; }
+
+.print-body { background: #fff; }
+.print-toolbar { padding: .75rem 1.5rem; border-bottom: 1px solid var(--bs-border-color); background: var(--bs-tertiary-bg); }
+.print-page { max-width: 820px; margin: 1.5rem auto; padding: 0 1.5rem; }
+.print-photo { width: 120px; height: 150px; object-fit: cover; }
+.print-doc { width: 100%; max-height: 220px; object-fit: contain; }
+.print-table th { width: 32%; font-weight: 500; background: var(--bs-tertiary-bg); }
+@media print {
+    .no-print { display: none !important; }
+    .print-page { margin: 0; max-width: none; padding: 0; }
+    .print-table th { background: #f2f2f2 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Entrega 4: reservas y calendario */
+.room-options { display: grid; gap: .5rem; }
+.room-option { display: flex; align-items: center; gap: .75rem; padding: .6rem .8rem; border: 1px solid var(--bs-border-color); border-radius: .5rem; cursor: pointer; background: var(--bs-body-bg); }
+.room-option:has(input:checked) { border-color: var(--bs-primary); background: var(--bs-primary-bg-subtle); }
+.calendar-wrap { max-height: 70vh; }
+.booking-calendar { font-size: .8rem; table-layout: fixed; min-width: 900px; }
+.booking-calendar .room-col { width: 150px; position: sticky; left: 0; background: var(--bs-body-bg); z-index: 2; white-space: nowrap; }
+.booking-calendar thead th { position: sticky; top: 0; background: var(--bs-tertiary-bg); z-index: 3; text-align: center; font-weight: 600; }
+.booking-calendar thead th.room-col { z-index: 4; text-align: left; }
+.booking-calendar .day-col { width: 56px; }
+.booking-calendar .is-today { background: var(--bs-warning-bg-subtle) !important; }
+.booking-calendar td { padding: 2px; height: 34px; vertical-align: middle; }
+.booking-bar { display: block; padding: .3rem .45rem; border-radius: .35rem; color: #fff; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 500; }
+.booking-bar:hover { color: #fff; filter: brightness(.92); }
+.booking-bar.state-pendiente, .legend-dot.state-pendiente { background: var(--bs-warning); color: #222; }
+.booking-bar.state-confirmada, .legend-dot.state-confirmada { background: var(--bs-info); color: #052c39; }
+.booking-bar.state-en_preparacion, .legend-dot.state-en_preparacion { background: var(--bs-primary); }
+.booking-bar.state-en_alojamiento, .legend-dot.state-en_alojamiento { background: var(--bs-success); }
+.booking-bar.state-finalizada, .legend-dot.state-finalizada { background: var(--bs-secondary); }
+.free-link { display: block; text-align: center; color: transparent; text-decoration: none; border-radius: .35rem; }
+.free-cell:hover .free-link, .free-link:focus { color: var(--bs-primary); background: var(--bs-primary-bg-subtle); }
+.legend-dot { display: inline-block; width: .8rem; height: .8rem; border-radius: .2rem; margin-right: .35rem; vertical-align: -1px; }
+
+/* Entrega 5: check-in, check-out e inventario */
+.col-qty { width: 90px; }
+.col-state { width: 140px; }
+.col-charge { width: 110px; }
+
+/* Entrega 6: seguridad */
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; }
+.photo-item { margin: 0; }
+.photo-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .375rem; border: 1px solid var(--bs-border-color); }
+.alert-notice { border-left: 4px solid var(--bs-warning); }
+.alert-notice.level-riesgo_alto_validado { border-left-color: var(--bs-danger); }
+
+/* Entrega 7: operaciones */
+.above-stretch { position: relative; z-index: 2; }
+.checklist-row { display: flex; gap: .75rem; align-items: flex-start; padding: .6rem 0; border-bottom: 1px solid var(--bs-border-color-translucent); }
+.checklist-row:last-child { border-bottom: 0; }
+.checklist-row .form-check-input { width: 1.4em; height: 1.4em; margin-top: .1rem; flex-shrink: 0; }
+
+/* Finanzas (entrega 8) */
+.chart-box { position: relative; height: 260px; }
+.kpi-value { font-variant-numeric: tabular-nums; }
+
+/* Uso sencillo (entrega 10): mostrador, cuadros de habitaciones, letra grande */
+.room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
+.room-tile { display: flex; flex-direction: column; gap: .15rem; min-height: 118px; padding: .7rem .8rem; border-radius: .6rem;
+    border: 2px solid transparent; color: #1d2733; text-decoration: none; transition: transform .08s ease, box-shadow .08s ease; }
+.room-tile:hover, .room-tile:focus { transform: translateY(-2px); box-shadow: 0 .3rem .8rem rgba(0,0,0,.12); color: #1d2733; }
+.room-tile:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 2px; }
+.room-number { font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.room-state { font-weight: 600; }
+.room-who { font-size: .9rem; max-width: 100%; }
+.room-meta { font-size: .8rem; opacity: .85; }
+.room-tile .badge { align-self: flex-start; font-size: .75rem; }
+.room-legend { padding: .15rem .55rem; border-radius: .4rem; border: 1px solid transparent; }
+.state-disponible { background: #dcf3e6; border-color: #8fd1ab; }
+.state-reservado { background: #dceffa; border-color: #8cc5e8; }
+.state-ocupado { background: #dbe5fb; border-color: #8aa6ea; }
+.state-limpieza { background: #fff1c9; border-color: #f0cf6b; }
+.state-inspeccion { background: #ece8f7; border-color: #b9addf; }
+.state-mantenimiento { background: #fbdfdc; border-color: #ec9a91; }
+.state-fuera_servicio { background: #e3e5e8; border-color: #a8aeb6; }
+.room-hero { display: flex; align-items: center; gap: 1.2rem; padding: 1rem 1.3rem; border-radius: .8rem; border: 2px solid transparent; }
+.room-hero .room-number { font-size: 3rem; }
+.desk-actions .btn { white-space: normal; }
+.desk-actions .btn small { font-size: .8rem; opacity: .9; }
+.desk-big-buttons .btn-lg { text-align: left; }
+.nav-more > summary { cursor: pointer; list-style: none; }
+.nav-more > summary::-webkit-details-marker { display: none; }
+.nav-more > summary::after { content: " ▸"; }
+.nav-more[open] > summary::after { content: " ▾"; }
+.help-list .accordion-body ol li { line-height: 1.5; }
+.receipt { max-width: 720px; }
+body.text-large { font-size: 1.15rem; }
+body.text-large .form-control, body.text-large .form-select, body.text-large .btn { font-size: 1.1rem; }
+body.text-large .small, body.text-large small, body.text-large .form-text { font-size: .95rem; }
+body.text-large .sidebar .nav-link { font-size: 1.1rem; padding-top: .55rem; padding-bottom: .55rem; }
